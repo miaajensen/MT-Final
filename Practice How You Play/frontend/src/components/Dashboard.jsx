@@ -1,28 +1,47 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import TaskCard from "./TaskCard";
 import EventCard from "./EventCard";
 
 function Dashboard() {
 
-  // Store our tasks
-  const [tasks, setTasks] = useState([
-    {
-      id: 1,
-      title: "Data Structures Assignment",
-      category: "School",
-      dueDate: "November 27",
-      completed: false
-    },
-    {
-      id: 2,
-      title: "Study for Biology Exam",
-      category: "School",
-      dueDate: "November 28",
-      completed: false
-    }
-  ]);
+  // Store tasks
+    const [tasks, setTasks] = useState(() => {
+    try {
+      const savedTasks = localStorage.getItem("tasks");
 
-  // Store the new task information
+      if (savedTasks !== null) {
+        return JSON.parse(savedTasks);
+      }
+
+      return [
+        {
+          id: 1,
+          title: "Data Structures Assignment",
+          category: "School",
+          dueDate: "November 27",
+          completed: false
+        },
+
+        {
+        id: 2,
+        title: "Study for Biology Exam",
+        category: "School",
+        dueDate: "November 28",
+        completed: false
+        }
+      ];
+
+    } catch (error) {
+      console.error("Unable to load saved tasks:", error);
+      return [];
+    }
+});
+
+useEffect(() => {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}, [tasks]);
+
+
   const [newTask, setNewTask] = useState("");
   const [newCategory, setNewCategory] = useState("School");
   const [newDueDate, setNewDueDate] = useState("");
@@ -50,7 +69,6 @@ function Dashboard() {
     setNewDueDate("");
   }
 
-  // Mark a task complete or incomplete
   function toggleTask(id) {
     setTasks(
       tasks.map((task) =>
