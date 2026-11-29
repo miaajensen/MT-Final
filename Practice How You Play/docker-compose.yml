@@ -1,0 +1,10 @@
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: practice-planner-frontend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
