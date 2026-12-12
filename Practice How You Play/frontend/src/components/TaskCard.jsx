@@ -1,83 +1,168 @@
-function getCountdown(dueDate) {
-  // Tasks without a due date don't need a countdown
-  if (!dueDate || dueDate === "No due date") {
-    return "No due date";
-  }
+import { useState } from "react";
 
-  const today = new Date();
-  let due;
+function TaskCard({ task, onToggle, onDelete, onUpdate }) {
 
-  // Date-picker values look like 2026-11-30
-  if (/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) {
-    const [year, month, day] = dueDate.split("-").map(Number);
-    due = new Date(year, month - 1, day);
-  } else {
-    // Older sample tasks may look like November 27
-    due = new Date(`${dueDate}, ${today.getFullYear()}`);
-  }
-
-  // Make sure both dates are compared at midnight
-  if (Number.isNaN(due.getTime())) {
-    return "Date unavailable";
-  }
-
-  const todayNumber = Date.UTC(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate()
+  const [isEditing, setIsEditing] = useState(false);
+  const [editTitle, setEditTitle] = useState(task.title);
+  const [editCategory, setEditCategory] = useState(task.category);
+  const [editDueDate, setEditDueDate] = useState(
+    /^\d{4}-\d{2}-\d{2}$/.test(task.dueDate || "")
+      ? task.dueDate
+      : ""
   );
 
-  const dueNumber = Date.UTC(
-    due.getFullYear(),
-    due.getMonth(),
-    due.getDate()
-  );
+  function saveChanges(event) {
+    event.preventDefault();
 
-  const daysLeft = Math.round(
-    (dueNumber - todayNumber) / (1000 * 60 * 60 * 24)
-  );
+    if (!editTitle.trim()) {
+      return;
+    }
 
-  if (daysLeft < 0) {
-    return `Overdue by ${Math.abs(daysLeft)} day(s)`;
+    onUpdate(task.id, {
+      title: editTitle.trim(),
+      category: editCategory,
+      dueDate: editDueDate
+    });
+
+    setIsEditing(false);
   }
 
-  if (daysLeft === 0) {
-    return "Due today!";
+  function cancelEditing() {
+    setEditTitle(task.title);
+    setEditCategory(task.category);
+    setEditDueDate(
+      /^\d{4}-\d{2}-\d{2}$/.test(task.dueDate || "")
+        ? task.dueDate
+        : ""
+    );
+    setIsEditing(false);
   }
 
-  if (daysLeft === 1) {
-    return "Due tomorrow!";
+    
+function getCountdown() {
+    if (!task.dueDate) return "No due date";
+
+    let due;
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(task.dueDate)) {
+      const [year, month, day] = task.dueDate.split("-").map(Number);
+      due = new Date(year, month - 1, day);
+    } else {
+      due = new Date(`${task.dueDate}, ${new Date().getFullYear()}`);
+    }
+
+    if (Number.isNaN(due.getTime())) {
+      return "Date unavailable";
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    due.setHours(0, 0, 0, 0);
+
+    const daysLeft = Math.round(
+      (due - today) / (1000 * 60 * 60 * 24)
+    );
+
+    if (daysLeft < 0) {
+      return `Overdue by ${Math.abs(daysLeft)} day(s)`;
+    }
+
+    if (daysLeft === 0) return "Due today!";
+    if (daysLeft === 1) return "Due tomorrow!";
+
+    return `Due in ${daysLeft} days`;
   }
 
-  return `Due in ${daysLeft} days`;
-}
-
-function TaskCard({ task, onToggle, onDelete }) {
-  const countdown = getCountdown(task.dueDate);
 
   return (
     <div className={`task-card ${task.completed ? "completed" : ""}`}>
-      <div className="task-info">
-        <input
-          type="checkbox"
-          checked={task.completed}
-          onChange={() => onToggle(task.id)}
-        />
 
-        <div>
-          <h3>{task.title}</h3>
-          <p>{task.category}</p>
-          <span>Due: {task.dueDate}</span>
+      {isEditing ? (
 
-          <p className="task-countdown">
-            {task.completed ? "Completed!" : countdown}
-          </p>
-        </div>
-      </div>
+        <form onSubmit={saveChanges} className="edit-task-form">
 
-      <button onClick={() => onDelete(task.id)}>Delete</button>
+          <input
+            type="text"
+            value={editTitle}
+            onChange={(event) => setEditTitle(event.target.value)}
+            required
+            aria-label="Task title"
+          />
+
+          <select
+            value={editCategory}
+            onChange={(event) => setEditCategory(event.target.value)}
+          >
+            <option value="School">School</option>
+            <option value="Athletics">Athletics</option>
+            <option value="Personal">Personal</option>
+          </select>
+
+          <input
+            type="date"
+            value={editDueDate}
+            onChange={(event) => setEditDueDate(event.target.value)}
+            aria-label="Due date"
+          />
+
+          <button type="submit">Save</button>
+          <button type="button" onClick={cancelEditing}>
+            Cancel
+          </button>
+
+        </form>
+
+      ) : (
+
+        <>
+          <div className="task-info">
+
+            <input
+              type="checkbox"
+              checked={task.completed}
+              onChange={() => onToggle(task.id)}
+              aria-label={`Complete ${task.title}`}
+            />
+
+            <div>
+              <h3>{task.title}</h3>
+              <p>{task.category}</p>
+
+              <span>
+                Due: {task.dueDate || "No due date"}
+              </span>
+
+              <p className="task-countdown">
+                {task.completed ? "Completed!" : getCountdown()}
+              </p>
+            </div>
+
+          </div>
+
+          <div className="task-actions">
+
+            <button
+              type="button"
+              onClick={() => setIsEditing(true)}
+            >
+              Edit
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onDelete(task.id)}
+            >
+              Delete
+            </button>
+
+          </div>
+        </>
+
+      )}
+
     </div>
   );
 }
+
 
 export default TaskCard;

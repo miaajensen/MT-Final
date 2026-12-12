@@ -1,101 +1,62 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+
+import {useTasks} from "../context/useTasks";
 import TaskCard from "./TaskCard";
 import EventCard from "./EventCard";
 
 function Dashboard() {
 
-  // Store tasks
-    const [tasks, setTasks] = useState(() => {
-    try {
-      const savedTasks = localStorage.getItem("tasks");
-
-      if (savedTasks !== null) {
-        return JSON.parse(savedTasks);
-      }
-
-      return [
-        {
-          id: 1,
-          title: "Data Structures Assignment",
-          category: "School",
-          dueDate: "November 27",
-          completed: false
-        },
-
-        {
-        id: 2,
-        title: "Study for Biology Exam",
-        category: "School",
-        dueDate: "November 28",
-        completed: false
-        }
-      ];
-
-    } catch (error) {
-      console.error("Unable to load saved tasks:", error);
-      return [];
-    }
-});
-
-useEffect(() => {
-  localStorage.setItem("tasks", JSON.stringify(tasks));
-}, [tasks]);
-
+  const {
+    tasks,
+    addTask,
+    updateTask,
+    toggleTask,
+    deleteTask
+  } = useTasks();
 
   const [newTask, setNewTask] = useState("");
   const [newCategory, setNewCategory] = useState("School");
   const [newDueDate, setNewDueDate] = useState("");
 
-  // Add a new task
-  function addTask(event) {
+  function handleAddTask(event) {
     event.preventDefault();
 
-    if (newTask.trim() === "") {
-      return;
-    }
+    if (!newTask.trim()) return;
 
-    const task = {
-      id: Date.now(),
-      title: newTask,
+    addTask({
+      title: newTask.trim(),
       category: newCategory,
-      dueDate: newDueDate || "No due date",
-      completed: false
-    };
-
-    setTasks([...tasks, task]);
+      dueDate: newDueDate
+    });
 
     setNewTask("");
     setNewCategory("School");
     setNewDueDate("");
   }
 
-  function toggleTask(id) {
-    setTasks(
-      tasks.map((task) =>
-        task.id === id
-          ? { ...task, completed: !task.completed }
-          : task
-      )
-    );
-  }
+  const completedCount = tasks.filter(
+    (task) => task.completed
+  ).length;
 
-  // Delete a task
-  function deleteTask(id) {
-    setTasks(tasks.filter((task) => task.id !== id));
-  }
+  const upcomingTasks = tasks
+    .filter((task) => !task.completed)
+    .slice(0, 5);
 
   return (
     <div className="dashboard">
 
       <section className="dashboard-section">
+
         <h2>My Tasks</h2>
 
-        <form onSubmit={addTask} className="task-form">
+        <form onSubmit={handleAddTask} className="task-form">
+
           <input
             type="text"
             placeholder="Enter a task..."
             value={newTask}
             onChange={(event) => setNewTask(event.target.value)}
+            required
           />
 
           <select
@@ -114,9 +75,12 @@ useEffect(() => {
           />
 
           <button type="submit">Add Task</button>
+
         </form>
 
-        <p>{tasks.filter((task) => task.completed).length} of {tasks.length} tasks completed</p>
+        <p>
+          {completedCount} of {tasks.length} tasks completed
+        </p>
 
         {tasks.map((task) => (
           <TaskCard
@@ -124,26 +88,44 @@ useEffect(() => {
             task={task}
             onToggle={toggleTask}
             onDelete={deleteTask}
+            onUpdate={updateTask}
           />
         ))}
+
       </section>
 
       <section className="dashboard-section">
+
+        <h2>Upcoming Tasks</h2>
+
+        {upcomingTasks.length === 0 ? (
+          <p>You are all caught up!</p>
+        ) : (
+          upcomingTasks.map((task) => (
+            <div className="upcoming-task" key={task.id}>
+              <h3>{task.title}</h3>
+              <p>{task.category}</p>
+              <span>{task.dueDate || "No due date"}</span>
+            </div>
+          ))
+        )}
+
         <h2>Upcoming Athletic Events</h2>
 
         <EventCard
           title="Track Practice"
-          date="November 26"
+          date="December 14, 2026"
           time="3:30 PM"
           type="Practice"
         />
 
         <EventCard
           title="Indoor Track Meet"
-          date="November 29"
+          date="December 19, 2026"
           time="9:00 AM"
           type="Competition"
         />
+
       </section>
 
     </div>
