@@ -1,6 +1,6 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 
-const TaskContext = createContext();
+export const TaskContext = createContext();
 
 export function TaskProvider({ children }) {
 
@@ -73,15 +73,4 @@ export function TaskProvider({ children }) {
       {children}
     </TaskContext.Provider>
   );
-}
-
-// Custom hook for accessing task information
-export function useTasks() {
-  const context = useContext(TaskContext);
-
-  if (!context) {
-    throw new Error("useTasks must be used inside TaskProvider");
-  }
-
-  return context;
 }

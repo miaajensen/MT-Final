@@ -1,5 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import Sidebar from "./components/sidebar";
+import Sidebar from "./components/Sidebar.jsx";
 import Header from "./components/Header";
 import Dashboard from "./components/Dashboard";
 import CalendarPage from "./pages/CalendarPage";

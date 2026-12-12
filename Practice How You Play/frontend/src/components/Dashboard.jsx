@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { useTasks } from "../context/TaskContext";
+import {useTasks} from "../context/useTasks";
 import TaskCard from "./TaskCard";
 import EventCard from "./EventCard";
 
