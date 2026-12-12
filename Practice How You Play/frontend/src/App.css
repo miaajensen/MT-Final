@@ -456,3 +456,137 @@
 .task-card.completed .task-countdown {
   color: #6b806d;
 }
+
+
+/* Tasks page */
+
+.tasks-page {
+  width: 100%;
+}
+
+.tasks-page h1 {
+  color: #34483b;
+  margin-bottom: 10px;
+}
+
+.tasks-page > p {
+  color: #788579;
+  margin-bottom: 25px;
+}
+
+.task-progress,
+.task-management,
+.task-list {
+  background-color: white;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.task-progress h2,
+.task-management h2,
+.task-list h2 {
+  margin-bottom: 15px;
+  color: #34483b;
+}
+
+.task-progress progress {
+  display: block;
+  width: 100%;
+  height: 14px;
+  margin: 15px 0;
+  accent-color: #52745b;
+}
+
+.task-progress strong {
+  color: #52745b;
+}
+
+.task-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.task-list-header select,
+.edit-task-form input,
+.edit-task-form select {
+  padding: 10px;
+  border: 1px solid #dce3d9;
+  border-radius: 8px;
+  background-color: white;
+  color: #34483b;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.task-actions button,
+.edit-task-form button {
+  padding: 9px 13px;
+  border: none;
+  border-radius: 8px;
+  background-color: #52745b;
+  color: white;
+  cursor: pointer;
+}
+
+.task-actions button:hover,
+.edit-task-form button:hover {
+  background-color: #3e5c46;
+}
+
+.edit-task-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+.upcoming-task {
+  padding: 15px;
+  margin-bottom: 12px;
+  background-color: #f5f6ef;
+  border-radius: 10px;
+}
+
+.upcoming-task h3 {
+  margin-bottom: 5px;
+}
+
+.upcoming-task p,
+.upcoming-task span {
+  color: #788579;
+  font-size: 14px;
+}
+
+.sidebar a.active {
+  background-color: #6d8c74;
+  font-weight: bold;
+}
+
+.task-countdown {
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .task-list-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .edit-task-form {
+    flex-direction: column;
+  }
+
+  .task-actions {
+    margin-top: 10px;
+  }
+}

@@ -1,23 +1,19 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink } from "react-router-dom";
 
-function sidebar() {
-    return (
-        <aside className='sidebar'>
-            <h2>Practice How You Play</h2>
+function Sidebar() {
+  return (
+    <aside className="sidebar">
 
-            <nav>
-                <NavLink to="/">Dashboard</NavLink>
+      <h2>Practice How You Play</h2>
 
-                <NavLink to="/calendar">Calendar</NavLink>
+      <nav>
+        <NavLink to="/">Dashboard</NavLink>
+        <NavLink to="/calendar">Calendar</NavLink>
+        <NavLink to="/tasks">My Tasks</NavLink>
+      </nav>
 
-                <NavLink to="/tasks">My Tasks</NavLink>
-
-                <NavLink to="/events">Athletic Events</NavLink>
-
-                <NavLink to="/goals">My Goals</NavLink>
-            </nav>
-        </aside>
-    );
+    </aside>
+  );
 }
 
-export default sidebar;
+export default Sidebar;

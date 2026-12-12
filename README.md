@@ -8,6 +8,23 @@ This application provides a centralized and visually appealing platform where st
 
 The goal is to make time management easier, encourage productivity, and help student-athletes develop healthy habits that support success both in the classroom and in their sport.
 
+## Current Implementation
+
+The initial frontend implementation is built with React and Vite. It currently includes:
+
+- A dashboard for viewing and managing school, athletics, and personal tasks.
+- Task creation, completion, deletion, category selection, due dates, and countdown text.
+- Browser-based persistence with `localStorage`.
+- A monthly calendar that combines saved tasks with sample athletic events.
+- A sidebar and header for navigation and application context.
+- Responsive styling for desktop and mobile layouts.
+
+The React frontend is located in `Practice How You Play/frontend`. Backend and database functionality is planned but is not yet included in the current implementation.
+
+## AI-Assisted Development
+
+AI tools were used to assist with CSS styling and feature implementation, including interface components and application behavior. AI-generated code was reviewed and integrated as part of the student-led development process.
+
 ## Target Audience
 
 - High school student-athletes
@@ -115,9 +132,9 @@ Potential features to explore after the initial version include:
 
 ## Project Status
 
-**Status:** Planning and initial development.
+**Status:** Active frontend development.
 
-The application will initially focus on its core scheduling, dashboard, and goal-tracking features. Additional functionality will be introduced as development progresses.
+The current application includes a functional React dashboard and calendar. Scheduling, task persistence, and responsive interface features are implemented in the frontend. Backend services, authentication, database storage, reminders, goals, and deployment are planned for future stages.
 
 ## Project Purpose
 
