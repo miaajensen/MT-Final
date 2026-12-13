@@ -10,7 +10,7 @@ The goal is to make time management easier, encourage productivity, and help stu
 
 ## Current Implementation
 
-The initial frontend implementation is built with React and Vite. It currently includes:
+The current frontend implementation is built with React and Vite. It includes:
 
 - A dashboard for viewing and managing school, athletics, and personal tasks.
 - Task creation, completion, deletion, category selection, due dates, and countdown text.
@@ -18,8 +18,28 @@ The initial frontend implementation is built with React and Vite. It currently i
 - A monthly calendar that combines saved tasks with sample athletic events.
 - A sidebar and header for navigation and application context.
 - Responsive styling for desktop and mobile layouts.
+- Automated frontend tests for adding, completing, deleting, and editing tasks.
 
 The React frontend is located in `Practice How You Play/frontend`. Backend and database functionality is planned but is not yet included in the current implementation.
+
+## Frontend Development and Testing
+
+Run the frontend locally from the `Practice How You Play/frontend` directory:
+
+```bash
+npm install
+npm run dev
+```
+
+The Vite development server provides the local application URL. Use these commands for validation:
+
+```bash
+npm test
+npm run build
+npm run lint
+```
+
+The test suite uses Vitest, Testing Library, and jsdom. It verifies task creation, completion, deletion, editing, and browser storage behavior.
 
 ## AI-Assisted Development
 
@@ -101,6 +121,7 @@ The project will use the following technologies:
 | HTML | Structure of the web application |
 | CSS | Styling and responsive design |
 | React | Frontend development and user interface |
+| Vitest / Testing Library | Automated frontend testing |
 | Java | Backend application logic and data management |
 | Python | Additional backend functionality, analytics, and progress tracking |
 | Docker | Containerization and development environment |
@@ -132,9 +153,9 @@ Potential features to explore after the initial version include:
 
 ## Project Status
 
-**Status:** Active frontend development.
+**Status:** Active frontend development with automated task tests.
 
-The current application includes a functional React dashboard and calendar. Scheduling, task persistence, and responsive interface features are implemented in the frontend. Backend services, authentication, database storage, reminders, goals, and deployment are planned for future stages.
+The current application includes a functional React dashboard and calendar. Scheduling, task persistence, responsive interface features, and automated task tests are implemented in the frontend. Backend services, authentication, database storage, reminders, goals, and deployment are planned for future stages.
 
 ## Project Purpose
 
